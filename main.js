@@ -83,8 +83,9 @@ const decreament = (id) => {
 };
 
 const generateShop = () => {
-  shop.innerHTML = data.map(
-    (p) => `
+  shop.innerHTML = data
+    .map(
+      (p) => `
          <div id="product-id-${p.id}" class="product-card">
             <img width="100%" height="200px"
                 src=${p.image}
@@ -101,13 +102,14 @@ const generateShop = () => {
             <div class="buttons">
                 <button onclick="decreament(${p.id})" class="btn">-</button>
                 <div id="${p.id}">${
-      cart[p.id] && cart[p.id].quantity ? cart[p.id].quantity : 0
-    }</div>
+        cart[p.id] && cart[p.id].quantity ? cart[p.id].quantity : 0
+      }</div>
                 <button onclick="increament(${p.id})" class="btn">+</button>
             </div>
         </div>
         `
-  ).join();
+    )
+    .join("");
 
   totalItems.innerHTML = Object.keys(cart).reduce(
     (acc, key) => acc + cart[key].quantity,

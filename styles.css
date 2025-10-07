@@ -35,6 +35,11 @@ body > div >  p{
     margin-top: 50px;
 }
 
+@media (max-width: 500px){
+    .shop{
+        grid-template-columns: repeat(1, 300px);
+    }
+}
 .product-card{
     width: 100%;
     background-color: black;
