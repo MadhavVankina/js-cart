@@ -107,7 +107,7 @@ const generateShop = () => {
             </div>
         </div>
         `
-  );
+  ).join();
 
   totalItems.innerHTML = Object.keys(cart).reduce(
     (acc, key) => acc + cart[key].quantity,
