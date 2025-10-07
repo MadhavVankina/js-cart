@@ -38,13 +38,53 @@ const data = [
 ];
 
 let shop = document.getElementById("shop");
+let totalItems = document.getElementById("total");
 
-const cart = {};
+const cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+// can be optimized
+const updateCart = () => {
+  const total = Object.keys(cart).reduce(
+    (acc, key) => acc + cart[key].quantity,
+    0
+  );
+
+  const cartTotal = document.getElementById("total");
+  cartTotal.innerHTML = total;
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+};
+
+const increament = (id) => {
+  if (cart[id]) {
+    cart[id].quantity += 1;
+  } else {
+    const currentObj = data.find((obj) => obj.id === id);
+    cart[id] = { ...currentObj, quantity: 1 };
+  }
+
+  let element = document.getElementById(id);
+  element.innerHTML = cart[id].quantity;
+  updateCart();
+};
+
+const decreament = (id) => {
+  if (cart[id] && cart[id].quantity > 0) {
+    cart[id].quantity = parseInt(cart[id].quantity) - 1;
+    console.log(cart[id].quantity);
+  } else {
+    const currentObj = data.find((obj) => obj.id === id);
+    cart[id] = { ...currentObj, quantity: 0 };
+  }
+
+  const element = document.getElementById(id);
+  element.innerHTML = cart[id].quantity;
+  updateCart();
+};
 
 const generateShop = () => {
-  shop.innerHTML = data
-    .map(
-      (p) => `
+  shop.innerHTML = data.map(
+    (p) => `
          <div id="product-id-${p.id}" class="product-card">
             <img width="100%" height="200px"
                 src=${p.image}
@@ -60,35 +100,19 @@ const generateShop = () => {
             </div>
             <div class="buttons">
                 <button onclick="decreament(${p.id})" class="btn">-</button>
-                <div id="${p.id}">0</div>
+                <div id="${p.id}">${
+      cart[p.id] && cart[p.id].quantity ? cart[p.id].quantity : 0
+    }</div>
                 <button onclick="increament(${p.id})" class="btn">+</button>
             </div>
         </div>
         `
-    )
-    .join("");
+  );
+
+  totalItems.innerHTML = Object.keys(cart).reduce(
+    (acc, key) => acc + cart[key].quantity,
+    0
+  );
 };
 
 generateShop();
-
-const increament = (id) => {
-  if (cart[id]) {
-    cart[id] = parseInt(cart[id]) + 1;
-  } else {
-    cart[id] = 1;
-  }
-
-  let element = document.getElementById(id);
-  element.innerHTML = cart[id];
-};
-
-const decreament = (id) => {
-  if (parseInt(cart[id]) && parseInt(cart[id]) > 0) {
-    cart[id] = parseInt(cart[id]) - 1;
-  } else {
-    cart[id] = 0;
-  }
-
-  const element = document.getElementById(id);
-  element.innerHTML = cart[id];
-};
